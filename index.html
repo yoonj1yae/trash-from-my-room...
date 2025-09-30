@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trash from my room...</title>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .label-parent {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .label-parent.floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .label-child {
+            display: inline-block;
+            font-family: sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .hoverable .label-child:hover {
+            transform: scale(1.2);
+            animation-play-state: paused;
+        }
+
+        #week1 .label-child, #week2 .label-child, #week3 .label-child, #week4 .label-child, #week5 .label-child { 
+            font-size: 18px; 
+            color: #000000; 
+        }
+        #boom .label-child { 
+            font-size: 90px; 
+            color: rgb(0, 0, 0);
+            font-weight: 700; 
+        }
+        #trash .label-child { 
+            font-size: 25px; 
+            color: rgb(0, 0, 0); 
+            font-weight: 800;
+        }
+
+        #boom.disabled .label-child {
+            opacity: 0.5;
+            color: rgb(0, 0, 0); 
+            cursor: not-allowed;
+        }
+        
+        #week1 { top: 5.5%; left: 33%; }
+        #week2 { top: 5.5%; left: 46%; }
+        #week3 { top: 5.5%; left: 59%; }
+        #week4 { top: 5.5%; left: 72%; }
+        #week5 { top: 5.5%; left: 85%; }
+        #boom { top: 48%; left: 13%; }
+        #trash { top: 5%; left: 5%; }
+
+        /* ✨ 배너 및 오버레이 CSS 모두 삭제 */
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+    <div id="week1" class="label-parent week-label hoverable">
+        <div class="label-child">[ week 1 ]</div>
+    </div>
+    <div id="week2" class="label-parent week-label hoverable">
+        <div class="label-child">[ week 2 ]</div>
+    </div>
+    <div id="week3" class="label-parent week-label hoverable">
+        <div class="label-child">[ week 3 ]</div>
+    </div>
+    <div id="week4" class="label-parent week-label hoverable">
+        <div class="label-child">[ week 4 ]</div>
+    </div>
+    <div id="week5" class="label-parent week-label hoverable">
+        <div class="label-child">[ week 5 ]</div>
+    </div>
+    <div id="boom" class="label-parent floating hoverable disabled">
+        <div class="label-child">✷ Boom</div>
+    </div>
+    <div id="trash" class="label-parent">
+        <div class="label-child">Trash from my room ... 🏠</div>
+    </div>
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
