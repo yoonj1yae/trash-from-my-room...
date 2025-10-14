@@ -9,9 +9,8 @@ const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerH
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(window.devicePixelRatio);
-renderer.autoClear = false; // ✨ 렌더러 자동 클리어 비활성화 (오버레이를 위해)
+renderer.autoClear = false;
 
-// ✨ 오버레이(HUD)를 위한 별도의 Scene과 Camera 생성
 const hudScene = new THREE.Scene();
 const hudCamera = new THREE.OrthographicCamera(
     -window.innerWidth / 2, window.innerWidth / 2,
@@ -55,7 +54,8 @@ const boomImageUrls = [
     'https://raw.githubusercontent.com/yoonj1yae/images/main/image_22.png', 'https://raw.githubusercontent.com/yoonj1yae/images/main/image_23.png',
     'https://raw.githubusercontent.com/yoonj1yae/images/main/image_24.png', 'https://raw.githubusercontent.com/yoonj1yae/images/main/image_25.png',
     'https://raw.githubusercontent.com/yoonj1yae/images/main/image_26.png', 'https://raw.githubusercontent.com/yoonj1yae/images/main/image_27.png',
-    'https://raw.githubusercontent.com/yoonj1yae/images/main/image_28.png',
+    'https://raw.githubusercontent.com/yoonj1yae/images/main/image_28.png', 'https://raw.githubusercontent.com/yoonj1yae/images/main/image_29.png',
+    'https://raw.githubusercontent.com/yoonj1yae/images/main/image_30.png'
 ];
 const preloadedBoomTextures = boomImageUrls.map(url => {
     const texture = textureLoader.load(url);
@@ -76,51 +76,37 @@ const weekImages = {
             'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_7.png',
         ]
     },
-    // ✨ week2 데이터 추가
     week2: {
         initial: Array(7).fill('https://raw.githubusercontent.com/yoonj1yae/trash/main/trash.png'),
         reveal: [
-            // yoonj1yae 중복 제거
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_8.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_9.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_10.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_11.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_12.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_13.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_8.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_9.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_10.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_11.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_12.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_13.png',
             'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_14.png',
         ]
     },
-    // ✨ week3 데이터 수정
     week3: {
         initial: Array(7).fill('https://raw.githubusercontent.com/yoonj1yae/trash/main/trash.png'),
         reveal: [
-            // yoonj1yae 중복 제거
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_15.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_16.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_17.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_18.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_19.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_20.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_21.png', // 예시 이미지
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_15.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_16.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_17.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_18.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_19.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_20.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_21.png',
         ]
     },
-    // ✨ week4 데이터 추가
     week4: {
         initial: Array(7).fill('https://raw.githubusercontent.com/yoonj1yae/trash/main/trash.png'),
         reveal: [
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_22.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_23.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_24.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_25.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_26.png',
-            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_27.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_22.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_23.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_24.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_25.png',
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_26.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_27.png',
             'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_28.png',
         ]
     },
     week5: {
-        initial: Array(7).fill('https://raw.githubusercontent.com/yoonj1yae/trash/main/trash.png'),
+        initial: Array(2).fill('https://raw.githubusercontent.com/yoonj1yae/trash/main/trash.png'),
         reveal: [
-            
+            'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_29.png', 'https://raw.githubusercontent.com/yoonj1yae/images_black-and-white/main/image_30.png',
         ]
     },
 };
@@ -157,7 +143,7 @@ function createImageParticle() {
 
 // Week 이미지를 숨기는 함수
 function hideWeekImages() {
-    activeWeekImages.forEach(img => hudScene.remove(img)); // ✨ hudScene에서 제거
+    activeWeekImages.forEach(img => hudScene.remove(img));
     activeWeekImages = [];
     currentVisibleWeek = null;
 }
@@ -173,15 +159,13 @@ function createWeekImages(weekId) {
     imageUrls.forEach((url, index) => {
         const texture = textureLoader.load(url);
         texture.anisotropy = 16;
-        const geometry = new THREE.PlaneGeometry(100, 100); // ✨ 화면 기준 크기 (픽셀 단위)
+        const geometry = new THREE.PlaneGeometry(100, 100);
         const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide, opacity: 1 });
         material.color.setScalar(0.7);
-        // material.depthTest = false; // ✨ Orthographic 카메라를 쓰므로 이 줄은 필요 없음
 
         const imageMesh = new THREE.Mesh(geometry, material);
 
-        // ✨ 화면 좌표 기준으로 위치 설정
-        const margin = 100; // 화면 가장자리 최소 여백
+        const margin = 100;
         imageMesh.position.set(
             (Math.random() * (window.innerWidth - margin * 2)) - (window.innerWidth / 2 - margin),
             (Math.random() * (window.innerHeight - margin * 2)) - (window.innerHeight / 2 - margin),
@@ -193,9 +177,10 @@ function createWeekImages(weekId) {
             randomOffset: Math.random() * Math.PI * 2,
             isRevealed: false,
             revealIndex: index,
+            targetScale: 1.0, // ✨ 목표 크기 변수 추가
         };
 
-        hudScene.add(imageMesh); // ✨ 이미지를 hudScene에 추가
+        hudScene.add(imageMesh);
         activeWeekImages.push(imageMesh);
     });
 }
@@ -205,7 +190,6 @@ function onImageClick(event) {
     mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
     mouse.y = - (event.clientY / window.innerHeight) * 2 + 1;
     
-    // ✨ 오버레이 이미지는 hudCamera 기준으로 레이캐스팅
     raycaster.setFromCamera(mouse, hudCamera);
     const intersects = raycaster.intersectObjects(activeWeekImages);
 
@@ -220,7 +204,7 @@ function onImageClick(event) {
                 clickedImage.material.map = newTexture;
                 clickedImage.material.needsUpdate = true;
                 clickedImage.userData.isRevealed = true;
-                clickedImage.scale.set(1.8, 1.8, 1.8); 
+                clickedImage.userData.targetScale = 1.8; // ✨ scale을 바로 바꾸는 대신 목표 크기 설정
             }
         }
     }
@@ -237,7 +221,7 @@ loader.load(modelURL, (gltf) => {
     scene.add(model);
     model.rotation.y = Math.PI / -1.4; 
     model.rotation.x = Math.PI / 5;
-    model.position.x = 0.6;
+    model.position.x = 0.5;
     
     const box = new THREE.Box3().setFromObject(model);
     modelCenter.copy(box.getCenter(new THREE.Vector3()));
@@ -265,10 +249,35 @@ function animate() {
     controls.update();
     const elapsedTime = clock.getElapsedTime();
 
-    // Week 이미지 플로팅
+    // ✨ --- 마우스 오버 감지 로직 ---
+    raycaster.setFromCamera(mouse, hudCamera);
+    const intersects = raycaster.intersectObjects(activeWeekImages);
+
+    // 모든 이미지의 목표 크기를 기본값(1.0)으로 설정 (isRevealed가 아닐 경우)
     activeWeekImages.forEach(image => {
+        if (!image.userData.isRevealed) {
+            image.userData.targetScale = 1.0;
+        }
+    });
+
+    // 만약 호버된 이미지가 있다면, 그것의 목표 크기만 1.2로 변경
+    if (intersects.length > 0) {
+        const hoveredImage = intersects[0].object;
+        if (!hoveredImage.userData.isRevealed) {
+            hoveredImage.userData.targetScale = 1.2;
+        }
+    }
+
+    // --- Week 이미지 애니메이션 ---
+    activeWeekImages.forEach(image => {
+        // 1. 플로팅 효과
         const { initialY, randomOffset } = image.userData;
-        image.position.y = initialY + Math.sin(elapsedTime + randomOffset) * 20; // ✨ 화면 기준 픽셀 단위로 움직임 폭 조절
+        image.position.y = initialY + Math.sin(elapsedTime + randomOffset) * 20;
+
+        // 2. ✨ 부드러운 크기 조절 효과
+        const target = image.userData.targetScale;
+        // lerp(목표 벡터, 속도) - 속도 값이 작을수록 부드러움
+        image.scale.lerp(new THREE.Vector3(target, target, target), 0.1); 
     });
 
     // 모델 회전
@@ -298,7 +307,6 @@ function animate() {
         }
     }
 
-    // ✨ 렌더링 순서 변경
     renderer.clear();
     renderer.render(scene, camera);
     renderer.clearDepth();
@@ -308,11 +316,9 @@ animate();
 
 // --- 6. 창 크기 조절 대응 ---
 window.addEventListener('resize', () => {
-    // 메인 카메라 업데이트
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     
-    // ✨ HUD 카메라 업데이트
     hudCamera.left = -window.innerWidth / 2;
     hudCamera.right = window.innerWidth / 2;
     hudCamera.top = window.innerHeight / 2;
@@ -345,4 +351,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('click', onImageClick);
+    
+    window.addEventListener('mousemove', (event) => {
+        mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+        mouse.y = - (event.clientY / window.innerHeight) * 2 + 1;
+    });
 });
